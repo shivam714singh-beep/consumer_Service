@@ -1,0 +1,31 @@
+spring:
+  profiles:
+    active: local
+
+  jpa:
+    show-sql: true
+    open-in-view: false  # This disables Open Session In View and removes the startup warning
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    root: WARN
+    org.springframework: WARN
+    org.apache.kafka: WARN
+    org.hibernate.SQL: OFF
+    org.hibernate.type.descriptor.sql.BasicBinder: OFF
+    com.zaxxer.hikari: WARN
+    consumerfile: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus
+  endpoint:
+    prometheus:
+      enabled: true
+  security:
+    enabled: false
